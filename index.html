@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendário de Viagens de Carro 2027 — Saindo de São Paulo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f3ed;
+      --surface: #ffffff;
+      --surface-soft: #efeae1;
+      --text: #1f2924;
+      --text-muted: #526058;
+      --forest: #2d4739;
+      --forest-light: #3f624f;
+      --ocean: #1e5f74;
+      --ocean-light: #2c7a93;
+      --sand: #d9c5a3;
+      --accent: #b86b35;
+      --border: #dfd8ca;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(31, 41, 36, 0.06);
+      --shadow-hover: 0 14px 32px rgba(31, 41, 36, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero */
+    header.hero {
+      background: linear-gradient(135deg, rgba(28, 46, 37, 0.92), rgba(30, 95, 116, 0.85)),
+                  url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: #fff;
+      padding: 72px 0 56px;
+      border-bottom: 4px solid var(--sand);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.3rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+      max-width: 780px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 660px;
+      margin-bottom: 32px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .stat-card .value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .stat-card .label {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.82);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .progress-wrap {
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 12px;
+      padding: 14px 18px;
+      max-width: 520px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--sand), #f3d299);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Controls */
+    .controls {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+    }
+
+    .controls-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filter-btn, .view-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover, .view-btn:hover {
+      border-color: var(--forest);
+      color: var(--forest);
+    }
+
+    .filter-btn.active {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
+
+    .filter-btn.active.ocean {
+      background: var(--ocean);
+      border-color: var(--ocean);
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background: var(--surface-soft);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .view-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+    }
+
+    .view-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    /* Main Content */
+    main {
+      padding: 40px 0 64px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card-media {
+      position: relative;
+      height: 190px;
+      background: linear-gradient(135deg, var(--forest), var(--ocean));
+      overflow: hidden;
+    }
+
+    .card-media.beach {
+      background: linear-gradient(135deg, var(--ocean), #3a91a8);
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover .card-media img {
+      transform: scale(1.04);
+    }
+
+    .media-badges {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .badge {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+    }
+
+    .badge-month {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text);
+    }
+
+    .badge-type {
+      color: #fff;
+      background: rgba(45, 71, 57, 0.88);
+    }
+
+    .badge-type.beach {
+      background: rgba(30, 95, 116, 0.9);
+    }
+
+    .badge-holiday {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(184, 107, 53, 0.94);
+      color: #fff;
+    }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 1.38rem;
+      color: var(--text);
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--surface-soft);
+    }
+
+    .card-reason {
+      font-size: 0.92rem;
+      color: #36423b;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .status-select {
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .status-select[data-status="planned"] {
+      background: #e3f0f5;
+      border-color: #9ec4d4;
+      color: var(--ocean);
+    }
+
+    .status-select[data-status="done"] {
+      background: #e3f0e7;
+      border-color: #9ec4ab;
+      color: var(--forest);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--forest);
+      color: #fff;
+      flex: 1;
+    }
+
+    .btn-primary:hover {
+      background: var(--forest-light);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--forest);
+      color: var(--forest);
+    }
+
+    /* Table View */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+      font-size: 0.9rem;
+    }
+
+    thead {
+      background: var(--forest);
+      color: #fff;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    tbody tr:hover {
+      background: var(--surface-soft);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .pill-mountain { background: #e3f0e7; color: var(--forest); }
+    .pill-beach { background: #e3f0f5; color: var(--ocean); }
+
+    /* Tips Section */
+    .tips-section {
+      margin-top: 56px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .tips-section h2 {
+      font-size: 1.7rem;
+      margin-bottom: 8px;
+      color: var(--forest);
+    }
+
+    .tips-section > p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .tip-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .tip-box h3 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .tip-box p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 28, 24, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      position: relative;
+    }
+
+    .modal-img {
+      height: 220px;
+      width: 100%;
+      object-fit: cover;
+      background: var(--forest);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text);
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .modal-content {
+      padding: 24px;
+    }
+
+    .modal-content h2 {
+      font-size: 1.7rem;
+      margin-bottom: 8px;
+    }
+
+    .modal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .modal-tip {
+      background: var(--bg);
+      border-left: 3px solid var(--forest);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0 20px;
+      font-size: 0.9rem;
+    }
+
+    .modal-tip.beach {
+      border-left-color: var(--ocean);
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 640px) {
+      header.hero { padding: 48px 0 36px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .tips-section { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <div class="hero-badge">Roteiro Editorial • Saída de Pinheiros, SP</div>
+      <h1>Calendário de Viagens de Carro 2027</h1>
+      <p>14 sugestões de montanha, natureza e praia organizadas mês a mês para aproveitar feriados prolongados e fins de semana comuns com o melhor clima de cada estação.</p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="value">14</div>
+          <div class="label">Destinos mapeados</div>
+        </div>
+        <div class="stat-card">
+          <div class="value">9 / 5</div>
+          <div class="label">Montanha / Praia</div>
+        </div>
+        <div class="stat-card">
+          <div class="value">6</div>
+          <div class="label">Feriados aproveitados</div>
+        </div>
+        <div class="stat-card">
+          <div class="value">2</div>
+          <div class="label">Feriadões livres (Mai / Out)</div>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-header">
+          <span>Progresso do seu calendário</span>
+          <strong id="progress-text">0 de 14 concluídas</strong>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="controls">
+    <div class="container controls-inner">
+      <div class="filter-group" id="profile-filters">
+        <button class="filter-btn active" data-filter="all">Todos (14)</button>
+        <button class="filter-btn" data-filter="montanha">Montanha & Natureza (9)</button>
+        <button class="filter-btn ocean" data-filter="praia">Praia (5)</button>
+      </div>
+
+      <div class="filter-group" id="date-filters">
+        <button class="filter-btn active" data-date="all">Todas as datas</button>
+        <button class="filter-btn" data-date="feriado">Feriados (6)</button>
+        <button class="filter-btn" data-date="comum">Fins de semana comuns (8)</button>
+      </div>
+
+      <div class="view-toggle">
+        <button class="view-btn active" data-view="cards">Cards</button>
+        <button class="view-btn" data-view="table">Tabela</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div id="cards-container" class="cards-grid"></div>
+
+    <div id="table-container" class="table-wrap hidden">
+      <table>
+        <thead>
+          <tr>
+            <th>Mês</th>
+            <th>Datas sugeridas</th>
+            <th>Dias</th>
+            <th>Destino</th>
+            <th>Perfil</th>
+            <th>Tempo (ida)</th>
+            <th>Por que ir nessa época</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+
+    <section class="tips-section">
+      <h2>Dicas de estrada e logística</h2>
+      <p>Orientações rápidas para planejar as saídas de Pinheiros e aproveitar melhor cada região.</p>
+      <div class="tips-grid">
+        <div class="tip-box">
+          <h3>Litoral Norte (Tamoios & Rio-Santos)</h3>
+          <p>Para Camburí, Toque-Toque Grande, Juquehy, Ubatuba e Paraty, a estrada costuma fluir melhor saindo de São Paulo na sexta-feira pela manhã ou após as 20h. Fora de feriados, a diferença no tempo de percurso é grande.</p>
+        </div>
+        <div class="tip-box">
+          <h3>Estradas vicinais da Mantiqueira</h3>
+          <p>Em destinos como São Francisco Xavier, São Bento do Sapucaí, Cunha e Aiuruoca, vale confirmar as condições dos trechos de terra e reservar pousadas com antecedência — especialmente nos fins de semana de outono e inverno.</p>
+        </div>
+        <div class="tip-box">
+          <h3>Feriadões livres em 2027</h3>
+          <p><strong>Corpus Christi (27 a 30/05)</strong> e <strong>N. Sra. Aparecida (09 a 12/10)</strong> estão livres na tabela atual após a saída de Serra da Canastra e Ibitipoca — ótimas janelas para uma viagem mais longa ou para repetir seu destino favorito.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Calendário de Viagens de Carro 2027 • Tempos estimados saindo de Pinheiros, São Paulo, em condições normais de trânsito. O status das viagens fica salvo localmente no seu navegador.
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modal-close" aria-label="Fechar">×</button>
+      <img id="modal-img" class="modal-img" src="" alt="" />
+      <div class="modal-content">
+        <h2 id="modal-title"></h2>
+        <div class="modal-meta" id="modal-meta"></div>
+        <p id="modal-reason"></p>
+        <div id="modal-tip" class="modal-tip"></div>
+        <div class="card-actions">
+          <a id="modal-maps" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Ver rota no Google Maps</a>
+          <a id="modal-stays" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Buscar pousadas e trilhas</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TRIPS = [
+      {
+        id: 'extrema',
+        month: 'Janeiro',
+        dates: '23 a 25/01',
+        occasion: 'Aniv. de SP',
+        isHoliday: true,
+        days: 3,
+        destination: 'Extrema (MG)',
+        profile: 'Montanha / Natureza',
+        category: 'montanha',
+        driveTime: '~1h45 a 2h15',
+        reason: 'Deslocamento curto para fugir do calor intenso da cidade sem enfrentar estradas longas.',
+        tip: 'Acesso rápido pela Fernão Dias. Vale explorar os mirantes das rotas turísticas da cidade logo pela manhã para evitar nuvens baixas.',
+        image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=75'
+      },
+      {
+        id: 'brotas',
+        month: 'Fevereiro',
+        dates: '06 a 09/02',
+        occasion: 'Carnaval',
+        isHoliday: true,
+        days: 4,
+        destination: 'Brotas (SP)',
+        profile: 'Natureza / Rios',
+        category: 'montanha',
+        driveTime: '~3h a 3h30',
+        reason: 'Auge do verão: aproveita o feriadão para equilibrar cânions, rios e cachoeiras em vez de frio de serra.',
+        tip: 'Reserve atividades em rios e reservas particulares com antecedência, já que o Carnaval costuma ter bastante procura.',
+        image: 'https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=900&q=75'
+      },
+      {
+        id: 'camburi',
+        month: 'Março',
+        dates: '12 a 14/03',
+        occasion: 'Fim de semana',
+        isHoliday: false,
+        days: 3,
+        destination: 'Praia de Camburí (SP)',
+        profile: 'Praia',
+        category: 'praia',
+        driveTime: '~2h30 a 3h',
+        reason: 'O mar ainda está quente do verão, mas fora de feriado a praia e a estrada ficam bem mais tranquilas.',
+        tip: 'Combina bem com trilhas curtas de costão e restaurantes pé na areia. Saia fora do pico de sexta à tarde na Tamoios.',
+        image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=75'
+      },
+      {
+        id: 'sao-luiz',
+        month: 'Março',
+        dates: '26 a 28/03',
+        occasion: 'Paixão de Cristo',
+        isHoliday: true,
+        days: 3,
+        destination: 'São Luíz do Paraitinga (SP)',
+        profile: 'Montanha / Histórico',
+        category: 'montanha',
+        driveTime: '~2h30 a 3h',
+        reason: 'Clima ainda quente a moderado, ideal para vales, rios e o centro histórico antes da chegada do frio.',
+        tip: 'Boa base para alternar caminhadas pelo casario histórico com passeios de natureza e rios no Vale do Paraíba.',
+        image: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=900&q=75'
+      },
+      {
+        id: 'cunha',
+        month: 'Abril',
+        dates: '16 a 18/04',
+        occasion: 'Fim de semana',
+        isHoliday: false,
+        days: 3,
+        destination: 'Cunha (SP)',
+        profile: 'Montanha / Serra',
+        category: 'montanha',
+        driveTime: '~3h30 a 4h',
+        reason: 'Início do outono traz neblina bonita nos mirantes, clima fresco e menos chuvas na serra.',
+        tip: 'Perfeita para combinar campos de altitude e lavandários com rotas de cerâmica. Atenção às curvas da estrada.',
+        image: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=75'
+      },
+      {
+        id: 'paraty',
+        month: 'Abril',
+        dates: '23 a 25/04',
+        occasion: 'Fim de semana',
+        isHoliday: false,
+        days: 3,
+        destination: 'Paraty (RJ)',
+        profile: 'Praia / Histórico',
+        category: 'praia',
+        driveTime: '~4h a 4h45',
+        reason: 'Menos chuvas de verão e calor mais ameno para alternar passeios de barco com caminhadas no centro histórico.',
+        tip: 'Planeje um dia de barco pelas baías e outro para as ruas de pedra e pequenas trilhas de serra-mar.',
+        image: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=75'
+      },
+      {
+        id: 'toque-toque',
+        month: 'Maio',
+        dates: '14 a 16/05',
+        occasion: 'Fim de semana',
+        isHoliday: false,
+        days: 3,
+        destination: 'Praia do Toque-Toque Grande (SP)',
+        profile: 'Praia',
+        category: 'praia',
+        driveTime: '~2h30 a 3h',
+        reason: 'Baixa temporada e clima seco de outono, ótimo para curtir uma enseada reservada sem movimento excessivo.',
+        tip: 'Enseada tranquila cercada por morros verdes. Vale conferir estacionamento e acessos locais com antecedência.',
+        image: 'https://images.unsplash.com/photo-1473116763249-2faaef81ccda?auto=format&fit=crop&w=900&q=75'
+      },
+      {
+        id: 'sfx',
+        month: 'Junho',
+        dates: '18 a 20/06',
+        occasion: 'Fim de semana',
+        isHoliday: false,
+        days: 3,
+        destination: 'São Francisco Xavier (SP)',
+        profile: 'Montanha / Serra',
+        category: 'montanha',
+        driveTime: '~2h a 2h30',
+        reason: 'Frio de início de inverno e ótima época para lareira, pousada isolada e trilhas com tempo mais seco.',
+        tip: 'Cheque as condições das estradas vicinais antes de subir. Excelente para desconectar bem perto de São Paulo.',
+        image: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=75'
+      },
+      {
+        id: 'santo-antonio',
+        month: 'Julho',
+        dates: '09 a 11/07',
+        occasion: 'Rev. Constitucionalista',
+        isHoliday: true,
+        days: 3,
+        destination: 'Santo Antônio do Pinhal (SP)',
+        profile: 'Montanha / Serra',
+        category: 'montanha',
+        driveTime: '~2h30 a 3h',
+        reason: 'Alternativa mais tranquila e charmosa que a vizinha Campos do Jordão no auge da alta temporada de julho.',
+        tip: 'Boa base para mirantes amplos, jardins de montanha e gastronomia regional sem o trânsito do centro mais cheio.',
+        image: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=900&q=75'
+      },
+      {
+        id: 'campos-do-jordao',
+        month: 'Agosto',
+        dates: '20 a 22/08',
+        occasion: 'Fim de semana',
+        isHoliday: false,
+        days: 3,
+        destination: 'Campos do Jordão (SP)',
+        profile: 'Montanha / Serra',
+        category: 'montanha',
+        driveTime: '~2h45 a 3h15',
+        reason: 'Fora do pico de julho, oferece parques vazios, araucárias, frio agradável e trânsito bem mais fluido.',
+        tip: 'Aproveite o Parque Estadual (Horto Florestal) e trilhas de araucárias logo pela manhã.',
+        image: 'https://images.unsplash.com/photo-1426604966848-d7adac402bff?auto=format&fit=crop&w=900&q=75'
+      },
+      {
+        id: 'aiuruoca',
+        month: 'Setembro',
+        dates: '04 a 07/09',
+        occasion: 'Independência',
+        isHoliday: true,
+        days: 4,
+        destination: 'Aiuruoca (MG)',
+        profile: 'Montanha / Alta Serra',
+        category: 'montanha',
+        driveTime: '~5h a 6h',
+        reason: 'Os 4 dias em época seca tornam a logística e as trilhas mais longas na Serra do Papagaio bem mais viáveis.',
+        tip: 'Reserve hospedagem com antecedência e planeje boas paradas no caminho para tornar a viagem mais confortável.',
+        image: 'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=900&q=75'
+      },
+      {
+        id: 'juquehy',
+        month: 'Outubro',
+        dates: '22 a 24/10',
+        occasion: 'Fim de semana',
+        isHoliday: false,
+        days: 3,
+        destination: 'Juquehy (SP)',
+        profile: 'Praia',
+        category: 'praia',
+        driveTime: '~2h15 a 2h45',
+        reason: 'Clima de primavera agradável para caminhadas longas na areia, antes da lotação de dezembro e janeiro.',
+        tip: 'Boa infraestrutura de bairro praiano com trechos arborizados no entorno para relaxar no fim de semana.',
+        image: 'https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&fit=crop&w=900&q=75'
+      },
+      {
+        id: 'sao-bento',
+        month: 'Novembro',
+        dates: '13 a 15/11',
+        occasion: 'Procl. da República',
+        isHoliday: true,
+        days: 3,
+        destination: 'São Bento do Sapucaí (SP)',
+        profile: 'Montanha / Escalada',
+        category: 'montanha',
+        driveTime: '~3h a 3h30',
+        reason: 'Fim de semana de 3 dias direto para encarar o complexo da Pedra do Baú com dias mais longos.',
+        tip: 'Acompanhe a previsão do tempo para as trilhas de costão e chegue cedo para aproveitar a vista da Pedra do Baú.',
+        image: 'https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=900&q=75'
+      },
+      {
+        id: 'ubatuba',
+        month: 'Novembro',
+        dates: '26 a 28/11',
+        occasion: 'Fim de semana',
+        isHoliday: false,
+        days: 3,
+        destination: 'Ubatuba (SP)',
+        profile: 'Praia / Mata Atlântica',
+        category: 'praia',
+        driveTime: '~3h15 a 4h',
+        reason: 'Aproveita o calor de fim de primavera e as diversas praias e trilhas antes do fluxo intenso das festas de fim de ano.',
+        tip: 'Alterna facilmente enseadas tranquilas e trilhas dentro da Mata Atlântica no mesmo fim de semana.',
+        image: 'https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=900&q=75'
+      }
+    ];
+
+    const STORAGE_KEY = 'calendario_viagens_2027_status';
+    let statuses = {};
+    try {
+      statuses = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    } catch (e) {
+      statuses = {};
+    }
+
+    let currentProfile = 'all';
+    let currentDate = 'all';
+    let currentView = 'cards';
+
+    function saveStatuses() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(statuses));
+      } catch (e) {}
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const done = TRIPS.filter(t => statuses[t.id] === 'done').length;
+      const pct = Math.round((done / TRIPS.length) * 100);
+      document.getElementById('progress-text').textContent = `${done} de ${TRIPS.length} concluídas`;
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+    }
+
+    function mapsUrl(dest) {
+      const origin = encodeURIComponent('Pinheiros, São Paulo - SP');
+      const d = encodeURIComponent(dest);
+      return `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${d}&travelmode=driving`;
+    }
+
+    function searchUrl(dest) {
+      return `https://www.google.com/search?q=${encodeURIComponent(dest + ' pousadas e trilhas')}`;
+    }
+
+    function getFilteredTrips() {
+      return TRIPS.filter(t => {
+        const matchProfile = currentProfile === 'all' || t.category === currentProfile;
+        const matchDate = currentDate === 'all' || (currentDate === 'feriado' ? t.isHoliday : !t.isHoliday);
+        return matchProfile && matchDate;
+      });
+    }
+
+    function statusSelectHTML(id) {
+      const val = statuses[id] || 'pending';
+      return `
+        <select class="status-select" data-id="${id}" data-status="${val}" aria-label="Status da viagem">
+          <option value="pending" ${val === 'pending' ? 'selected' : ''}>Pendente</option>
+          <option value="planned" ${val === 'planned' ? 'selected' : ''}>Planejada</option>
+          <option value="done" ${val === 'done' ? 'selected' : ''}>Concluída</option>
+        </select>
+      `;
+    }
+
+    function render() {
+      const filtered = getFilteredTrips();
+      const cardsContainer = document.getElementById('cards-container');
+      const tableContainer = document.getElementById('table-container');
+      const tableBody = document.getElementById('table-body');
+
+      if (currentView === 'cards') {
+        cardsContainer.classList.remove('hidden');
+        tableContainer.classList.add('hidden');
+      } else {
+        cardsContainer.classList.add('hidden');
+        tableContainer.classList.remove('hidden');
+      }
+
+      cardsContainer.innerHTML = filtered.map(t => `
+        <article class="card">
+          <div class="card-media ${t.category === 'praia' ? 'beach' : ''}">
+            <img src="${t.image}" alt="${t.destination}" loading="lazy" onerror="this.style.display='none'" />
+            <div class="media-badges">
+              <span class="badge badge-month">${t.month} • ${t.dates}</span>
+              <span class="badge badge-type ${t.category === 'praia' ? 'beach' : ''}">${t.profile}</span>
+            </div>
+            ${t.isHoliday ? `<span class="badge badge-holiday">${t.occasion}</span>` : ''}
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">${t.destination}</h3>
+            <div class="card-meta">
+              <span><strong>${t.days} dias</strong></span>
+              <span>Carro (ida): ${t.driveTime}</span>
+            </div>
+            <p class="card-reason">${t.reason}</p>
+            <div class="status-row">
+              <span style="font-size:0.8rem;color:var(--text-muted)">Status</span>
+              ${statusSelectHTML(t.id)}
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-primary" data-detail="${t.id}">Detalhes</button>
+              <a class="btn btn-outline" href="${mapsUrl(t.destination)}" target="_blank" rel="noopener noreferrer">Rota</a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      tableBody.innerHTML = filtered.map(t => `
+        <tr>
+          <td><strong>${t.month}</strong></td>
+          <td>${t.dates}<br><small style="color:var(--text-muted)">${t.occasion}</small></td>
+          <td>${t.days} dias</td>
+          <td><strong>${t.destination}</strong></td>
+          <td><span class="pill ${t.category === 'praia' ? 'pill-beach' : 'pill-mountain'}">${t.profile}</span></td>
+          <td>${t.driveTime}</td>
+          <td>${t.reason}</td>
+          <td>${statusSelectHTML(t.id)}</td>
+        </tr>
+      `).join('');
+
+      bindDynamicEvents();
+    }
+
+    function bindDynamicEvents() {
+      document.querySelectorAll('.status-select').forEach(sel => {
+        sel.addEventListener('change', (e) => {
+          const id = e.target.dataset.id;
+          const val = e.target.value;
+          statuses[id] = val;
+          e.target.dataset.status = val;
+          saveStatuses();
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-detail]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const trip = TRIPS.find(t => t.id === btn.dataset.detail);
+          if (trip) openModal(trip);
+        });
+      });
+    }
+
+    function openModal(t) {
+      document.getElementById('modal-img').src = t.image;
+      document.getElementById('modal-img').alt = t.destination;
+      document.getElementById('modal-title').textContent = t.destination;
+      document.getElementById('modal-meta').innerHTML = `
+        <span><strong>${t.month}:</strong> ${t.dates} (${t.occasion})</span>
+        <span>•</span>
+        <span>${t.days} dias</span>
+        <span>•</span>
+        <span>Carro (ida): ${t.driveTime}</span>
+      `;
+      document.getElementById('modal-reason').textContent = t.reason;
+      const tipEl = document.getElementById('modal-tip');
+      tipEl.textContent = t.tip;
+      tipEl.className = 'modal-tip' + (t.category === 'praia' ? ' beach' : '');
+      document.getElementById('modal-maps').href = mapsUrl(t.destination);
+      document.getElementById('modal-stays').href = searchUrl(t.destination);
+      document.getElementById('modal-backdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.remove('open');
+    }
+
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    document.getElementById('modal-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modal-backdrop') closeModal();
+    });
+
+    document.querySelectorAll('#profile-filters .filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#profile-filters .filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentProfile = btn.dataset.filter;
+        render();
+      });
+    });
+
+    document.querySelectorAll('#date-filters .filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#date-filters .filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentDate = btn.dataset.date;
+        render();
+      });
+    });
+
+    document.querySelectorAll('.view-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentView = btn.dataset.view;
+        render();
+      });
+    });
+
+    updateProgress();
+    render();
+  </script>
+</body>
+</html>
